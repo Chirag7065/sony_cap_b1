@@ -1,0 +1,43 @@
+using { chirag.db } from '../db/datamodel';
+
+service CatalogService @(path:'CatalogService') {
+ //   @readonly
+    //All the CURDQ - Create, Update, Read, Delete and Query operation on odata
+    entity EmployeeSrv as projection on db.master.employees;
+    //Other entities
+    entity BusinessPartnerSet as projection on db.master.businesspartner;
+    entity BPAddressSet as projection on db.master.address;
+    entity ProductSet as projection on db.master.product;
+    // entity PurchaseOrderSet as projection on db.transaction.purchaseorder{
+    // entity PurchaseOrderSet @(odata.draft.enabled: true) as projection on db.transaction.purchaseorder{
+   //How to default value while creating new instance
+   entity PurchaseOrderSet @(odata.draft.enabled: true,
+                              Common.DefaultValuesFunction: 'getOrderDefault'  ) as projection on db.transaction.purchaseorder{
+
+          *,
+        case OVERALL_STATUS
+            when 'P' then 'Pending'
+            when 'A' then 'Approved'
+            when 'X' then 'Rejected'
+            when 'N' then 'New'
+             end as OverallStatus: String(32),
+        case OVERALL_STATUS
+            when 'P' then 2
+            when 'A' then 3
+            when 'X' then 1
+            when 'N' then 2
+             end as IconColor: Integer
+    }
+
+    //action 
+    actions{
+        action boost() returns PurchaseOrderSet;
+    };
+    entity POItems as projection on db.transaction.poitems;
+  
+    //function getLargestOrder() returns array of PurchaseOrderSet;
+    function getLargestOrder() returns PurchaseOrderSet;
+
+    function getOrderDefault() returns PurchaseOrderSet;
+
+} 
