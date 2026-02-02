@@ -89,8 +89,8 @@ annotate service.PurchaseOrderSet with @(
     UI.Identification: [
         {
             $Type : 'UI.DataField',
-            //Value : NODE_KEY,
-            Value : ID,
+            Value : NODE_KEY,
+            //Value : ID,
         },
         {
             $Type : 'UI.DataField',
@@ -190,8 +190,8 @@ annotate service.POItems with @(
     UI.Identification: [
         {
             $Type : 'UI.DataField',
-            //  Value : NODE_KEY,
-             Value : ID,
+              Value : NODE_KEY,
+            //Value : ID,
         },
         {
             $Type : 'UI.DataField',
@@ -239,9 +239,9 @@ annotate service.PurchaseOrderSet with {
                 ValueList.entity : service.BusinessPartnerSet }
 
     PARTNER_GUID;
-    // @Common : { Text: NOTE }
+     @Common : { Text: NOTE }
     // //NODE_KEY;
-    // ID;
+     ID;
     @Common: { Text: OverallStatus }
     OVERALL_STATUS;
 }
