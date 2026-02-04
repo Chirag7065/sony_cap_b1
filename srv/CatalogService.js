@@ -56,35 +56,35 @@ module.exports = class CatalogService extends cds.ApplicationService { init() {
    this.after ('READ', PurchaseOrderSet, async (purchaseOrderSet, req) => {
 
 
-    console.log(purchaseOrderSet)
-    //take all the PO id's in a array
-    const ids = purchaseOrderSet.map(purchaseorder => purchaseorder.NODE_KEY);
-    console.log(ids)
+    // console.log(purchaseOrderSet)
+    // //take all the PO id's in a array
+    // const ids = purchaseOrderSet.map(purchaseorder => purchaseorder.NODE_KEY);
+    // console.log(ids)
 
 
-    //query all the items count (group by) where my POIDs = ids we collected
-    //PARENT_KEY, count
-    //ORD1, 2 ; ORD2 : 5; ORD3 :4
-    const itemsCount = await SELECT.from(PurchaseOrderSet)
-                                   .columns('NODE_KEY', {func : 'count'})
-                                   .where({NODE_KEY : {in : ids}})
-                                   .groupBy('PARTNER_GUID');
-    console.log(itemsCount)
+    // //query all the items count (group by) where my POIDs = ids we collected
+    // //PARENT_KEY, count
+    // //ORD1, 2 ; ORD2 : 5; ORD3 :4
+    // const itemsCount = await SELECT.from(PurchaseOrderSet)
+    //                                .columns('NODE_KEY', {func : 'count'})
+    //                                .where({NODE_KEY : {in : ids}})
+    //                                .groupBy('PARTNER_GUID');
+    // console.log(itemsCount)
    
-    //Loop at the data which we need send out
+    // //Loop at the data which we need send out
+    // // for(const poRecord of purchaseOrderSet){
+    // //   //reading the record of items from last computation for each po
+    // //   const poCount = itemsCount.find(rec => rec.NODE_KEY = poRecord.NODE_KEY)
+    // //   //updating the items data
+    // //   poRecord.NO_OF_ITEMS = poCount.count;
+     
+    // //Loop at the data which we need send out
     // for(const poRecord of purchaseOrderSet){
     //   //reading the record of items from last computation for each po
-    //   const poCount = itemsCount.find(rec => rec.NODE_KEY = poRecord.NODE_KEY)
-    //   //updating the items data
-    //   poRecord.NO_OF_ITEMS = poCount.count;
-     
-    //Loop at the data which we need send out
-    for(const poRecord of purchaseOrderSet){
-      //reading the record of items from last computation for each po
-      if(!poRecord.NOTE){
-        poRecord.NOTE = "(no note found)"
-      }
-    }
+    //   if(!poRecord.NOTE){
+    //     poRecord.NOTE = "(no note found)"
+    //   }
+    // }
 
     
     //find the count of corresponding order
